@@ -1,0 +1,142 @@
+version: '2'
+services:
+    wetesty_mysql:
+        image: mysql:5.7.43
+        platform: linux/amd64
+        container_name: wetesty_mysql
+        ports:
+            - "3306:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: system_istruct
+            MYSQL_USER: system_istruct
+            MYSQL_PASSWORD: system_istructWEtesty382738#
+            TZ: Europe/Warsaw
+        volumes:
+            - ./mysql/conf/:/etc/mysql/conf.d/
+            - ./mysql/dump/:/docker-entrypoint-initdb.d/
+        restart: always
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.106
+
+    wetesty_php:
+        build: ./php
+        container_name: wetesty_php
+        links:
+            - wetesty_redis_cache
+            - wetesty_redis_session
+        expose:
+            - "9000"
+        volumes:
+            - ../wellen:/home/www/istruct/current/
+            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./logs:/var/log/
+        restart: always
+        environment:
+            COMPOSER_MEMORY_LIMIT: -1
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.100
+    wetesty_php8:
+        build: ./php
+        container_name: wetesty_php8
+        links:
+            - wetesty_redis_cache
+            - wetesty_redis_session
+        expose:
+            - "9000"
+        volumes:
+            - ../wellen-search:/home/www/istruct/current/
+            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./logs:/var/log/
+        restart: always
+        environment:
+            COMPOSER_MEMORY_LIMIT: -1
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.100
+    wetesty_nginx:
+        image: nginx:1.23
+        container_name: wetesty_nginx
+        ports:
+            - "80:80"
+            - "443:443"
+        links:
+            - wetesty_php
+        volumes:
+            - ./nginx/:/etc/nginx/
+            - ./logs:/var/log/nginx/
+            - ../:/home/www/istruct/current/
+        restart: always
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.101
+
+    wetesty_redis_cache:
+        image: redis:6.0
+        container_name: wetesty_redis_cache
+        command: --port 6379
+        #command: --requirepass aMF12mf --port 6379
+        restart: always
+        environment:
+             REDIS_PASSWORD: aMF12mf
+        expose:
+            - "6379"
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.102
+
+    wetesty_redis_session:
+        image: redis:6.0
+        container_name: wetesty_redis_session
+        #command: --requirepass aMF12mf --appendonly yes --port 6380
+        command: --save 900 1 --appendonly yes --port 6380
+        restart: always
+        environment:
+            REDIS_PASSWORD: aMF12mf
+        expose:
+            - "6380"
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.103
+
+    wetesty_mailcatcher:
+        image: dockage/mailcatcher:0.8
+        container_name: wetesty_mailcatcher
+        restart: always
+        expose:
+            - "1080"
+            - "1025"
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.104
+
+    wetesty_elastic:
+        image: elasticsearch:7.17.0
+        container_name: wetesty_elastic
+        restart: always
+        environment:
+            - node.name=es01-dev
+            - cluster.name=es-dev
+            - cluster.initial_master_nodes=es01-dev
+            - ELASTIC_PASSWORD=elastic
+            - xpack.license.self_generated.type=basic
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.121.115
+
+
+networks:
+    wetesty_net:
+        driver: bridge
+        driver_opts:
+            com.docker.network.enable_ipv6: "false"
+        ipam:
+            driver: default
+            config:
+                -
+                    subnet: 192.168.131.0/24
+                    gateway: 192.168.131.1
