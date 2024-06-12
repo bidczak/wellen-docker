@@ -57,7 +57,7 @@ services:
             COMPOSER_MEMORY_LIMIT: -1
         networks:
             wetesty_net:
-                ipv4_address: 192.168.131.100
+                ipv4_address: 192.168.131.108
     wetesty_nginx:
         image: nginx:1.23
         container_name: wetesty_nginx
@@ -126,7 +126,7 @@ services:
             - xpack.license.self_generated.type=basic
         networks:
             wetesty_net:
-                ipv4_address: 192.168.121.115
+                ipv4_address: 192.168.131.115
 
 
 networks:

@@ -1,0 +1,19 @@
+2024/06/12 06:28:46 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:46 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:28:47 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:47 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:28:47 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:47 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:28:48 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:48 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:28:50 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:50 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:28:53 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:28:53 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:29:10 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:29:10 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:29:35 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:29:35 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:29:50 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
+2024/06/12 06:29:50 [emerg] 1#1: unknown directive "fastgci_index" in /etc/nginx/sites-enabled/11-istruct-wetesty:120
+2024/06/12 06:30:12 [warn] 1#1: the "ssl" directive is deprecated, use the "listen ... ssl" directive instead in /etc/nginx/sites-enabled/11-istruct-wetesty:29
