@@ -69,7 +69,8 @@ services:
         volumes:
             - ./nginx/:/etc/nginx/
             - ./logs:/var/log/nginx/
-            - ../:/home/www/istruct/current/
+            - ../wellen:/home/www/istruct/current/
+            - ../wellen-search:/home/www/wellen-serach/current/
         restart: always
         networks:
             wetesty_net:
