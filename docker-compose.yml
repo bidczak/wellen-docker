@@ -49,8 +49,8 @@ services:
             - "9000"
         volumes:
             - ../wellen-search:/home/www/istruct/current/
-            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
-            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./php8/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./php8/php.ini:/usr/local/etc/php/php.ini
             - ./logs:/var/log/
         restart: always
         environment:
