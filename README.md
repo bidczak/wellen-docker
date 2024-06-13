@@ -21,7 +21,7 @@ Instrukcja zakłada ze powyższe serwisy zostały juz wychekoutowane
 Po wychekoutowaniu repo wellen-docker nalezy pobrac zanonimizowany backup bazy danych mysql do katalogu bazy danych dockera i rozpakowac
 ```shell
 cd /root/dev-env/wellen-docker/mysql/dump/mysql 
-scp -i klucz root@136.243.40.231:/mnt/backups/anon/ready_anon_db/anon.tgz
+scp -i klucz root@136.243.40.231:/mnt/backups/anon/ready_anon_db/anon.tgz .
 tar zxvf anon.tgz  
 ```
 
