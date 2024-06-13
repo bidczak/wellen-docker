@@ -29,8 +29,8 @@ TEMP
 Obecnie nalezy zmienic w .env dane dostepowe do bazy na pomigracji wszystkich użytkowników na nowy model dokera zmienimy to uprawnienia i wrzucimy do .env.docker
 ```shell
 APPLICATION_DATABASE=anon
-DATABASE_USER=root
-DATABASE_PASSWORD=root
+DATABASE_USER=anon
+DATABASE_PASSWORD=anon
 ```
 
 Edytujemy plik hosts
