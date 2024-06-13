@@ -8,13 +8,9 @@ services:
             - "3306:3306"
         environment:
             MYSQL_ROOT_PASSWORD: root
-            MYSQL_DATABASE: system_istruct
-            MYSQL_USER: system_istruct
-            MYSQL_PASSWORD: system_istructWEtesty382738#
-            TZ: Europe/Warsaw
         volumes:
             - ./mysql/conf/:/etc/mysql/conf.d/
-            - ./mysql/dump/:/docker-entrypoint-initdb.d/
+            - ./mysql/dump/mysql:/var/lib/mysql
         restart: always
         networks:
             wetesty_net:
