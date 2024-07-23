@@ -107,7 +107,7 @@ services:
                 ipv4_address: 192.168.131.104
 
     wetesty_elastic:
-        image: elasticsearch:7.17.0
+        build: ./elasticsearch
         container_name: wetesty_elastic
         environment:
             - node.name=es01-dev
