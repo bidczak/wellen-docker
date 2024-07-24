@@ -41,7 +41,7 @@ services:
         expose:
             - "9000"
         volumes:
-            - ../wellen-search:/app/
+            - ../wellen-search:/home/www/wellen-search/current/
             - ./php8/www.conf:/usr/local/etc/php-fpm.d/www.conf
             - ./php8/php.ini:/usr/local/etc/php/php.ini
             - ./php8/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
@@ -65,7 +65,7 @@ services:
             - ./nginx/:/etc/nginx/
             - ./logs:/var/log/nginx/
             - ../wellen:/home/www/istruct/current/
-            - ../wellen-search:/home/www/wellen-serach/current/
+            - ../wellen-search:/home/www/wellen-search/current/
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.101
