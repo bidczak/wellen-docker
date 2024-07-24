@@ -99,3 +99,16 @@ Do przeglądania kluczy w redisie możemy użyć aplikacji RedisInsight dla któ
 ### hosty
 - https://wetesty.local - aplikacja
 - http://wetesty.local:1080 - mailcatcher
+
+### Tip & tricks
+* Gdy `docker` ma problem z postawieniem sieci i krzyczy
+
+`[+] Running 1/0
+✘ Network wellen-docker_wetesty_net  Error                                                                        0.0s
+failed to create network wellen-docker_wetesty_net: Error response from daemon: invalid pool request:
+Pool overlaps with other one on this address space
+`
+
+należy pozbyć się starych sieci wywołując `docker network prune` i ponownie `docker-compose up`
+lub gdy chcemy usunąć pojedyncze sieci to `docker network ls` i `docker network rm ID`
+
