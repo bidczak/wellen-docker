@@ -1,8 +1,19 @@
 FROM php:8.3.8-fpm
-WORKDIR /app
+WORKDIR /home/www/wellen-search/current
 
-RUN apt-get update -yqq \
-    && apt-get install -my wget
+RUN apt-get update -yqq && apt-get install -my wget gnupg
+
+# Add APT repositories
+RUN bash -c 'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -' \
+    && bash -c 'echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list' \
+
+RUN apt-get update -yqq && \
+    apt-get install -yqq \
+        bzip2 \
+        libbz2-dev \
+        git \
+        wget \
+        mc
 
 RUN apt-get install -y zlib1g-dev libicu-dev g++ \
       && docker-php-ext-configure intl \
