@@ -112,3 +112,4 @@ Pool overlaps with other one on this address space
 należy pozbyć się starych sieci wywołując `docker network prune` i ponownie `docker-compose up`
 lub gdy chcemy usunąć pojedyncze sieci to `docker network ls` i `docker network rm ID`
 
+* Gdy w `wellen-search` uruchomienie polecenia z konsoli powoduje permission denied należy wykonać `chmod +x bin/console`

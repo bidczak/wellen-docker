@@ -29,3 +29,4 @@ RUN wget https://get.symfony.com/cli/installer -O - | bash \
     && mv /root/.symfony5/bin/symfony /usr/local/bin/symfony \
     && symfony check:requirements
 
+RUN chmod +x bin/console
