@@ -32,9 +32,9 @@ services:
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.100
-    wellen-search:
+    wetesty_php8:
         build: ./php8
-        container_name: wellen-search
+        container_name: wetesty_php8
         links:
             - wetesty_redis_cache
             - wetesty_redis_session
