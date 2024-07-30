@@ -150,12 +150,13 @@ server {
     }
 
    
-location /wellen-search {
+location ^~ /wellen-search/ {
         alias /home/www/wellen-search/current/public;
         index index.php;
-        
-        location ~ /index\.php(/|$) {
+        try_files $uri /app1/index.php$is_args$args;
 
+        location ~ ^/wellen-search/(.+\.php)$  {
+        try_files $uri /index.php$is_args$args;
         fastcgi_split_path_info ^(.+\.php)(/.+)$;
         fastcgi_pass  wetesty_php8:9000;
         fastcgi_index index.php;
