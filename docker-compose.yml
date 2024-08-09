@@ -79,6 +79,8 @@ services:
              REDIS_PASSWORD: aMF12mf
         expose:
             - "6379"
+        ports:
+            - "6379:6379"
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.102
@@ -92,6 +94,8 @@ services:
             REDIS_PASSWORD: aMF12mf
         expose:
             - "6380"
+        ports:
+            - "6380:6380"
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.103
