@@ -108,9 +108,11 @@ services:
         expose:
             - "1080"
             - "1025"
+        ports:
+            - "1080:1080"
         networks:
             wetesty_net:
-                ipv4_address: 192.168.131.104
+                ipv4_address: 192.168.131.105
 
     wetesty_elastic:
         build: ./elasticsearch
