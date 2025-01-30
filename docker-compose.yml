@@ -34,6 +34,26 @@ services:
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.100
+    wetesty_php74:
+        build: ./php74
+        container_name: wetesty_php74
+        links:
+            - wetesty_redis_cache
+            - wetesty_redis_session
+        expose:
+            - "9000"
+        extra_hosts:
+            - "search.local:192.168.131.101"
+        volumes:
+            - ../wellen:/home/www/istruct/current/
+            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./logs:/var/log/
+        environment:
+            COMPOSER_MEMORY_LIMIT: -1
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.174
     wetesty_php8:
         build: ./php8
         container_name: wetesty_php8
