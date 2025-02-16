@@ -46,8 +46,10 @@ services:
             - "search.local:192.168.131.101"
         volumes:
             - ../wellen:/home/www/istruct/current/
-            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
-            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./php74/cli/php.ini:/etc/php/7.4/cli/php.ini
+            - ./php74/fpm/pool.d/www.conf:/etc/php/7.4/fpm/pool.d/www.conf
+            - ./php74/fpm/php.ini:/etc/php/7.4/fpm/php.ini
+            - ./php74/fpm/php-fpm.conf:/etc/php/7.4/fpm/php-fpm.conf
             - ./logs:/var/log/
         environment:
             COMPOSER_MEMORY_LIMIT: -1

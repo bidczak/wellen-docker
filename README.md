@@ -55,7 +55,7 @@ docker-compose up
 Po zakonczeniu tej operacji opuszczamy shell kontenera (wpisz exit)
 Wchodzimy do kontenera z php
 ```shell
-docker exec -it wetesty_php bash
+docker exec -it -uwww-data wetesty_php bash
 ```
 Zakladamy brakujace katalogi
 ```shell

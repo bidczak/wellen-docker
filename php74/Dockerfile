@@ -1,125 +1,119 @@
-FROM php:7.4.33-fpm
+FROM ubuntu:22.04
+RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+ENV TZ=Europe/Warsaw
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-RUN apt-get update -yqq && apt-get install -my wget gnupg
+RUN usermod -aG sudo www-data
+RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
-# Add APT repositories
-RUN bash -c 'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -' \
-    && bash -c 'echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list'
+RUN apt-get update && apt-get install -y \
+    curl \
+    ansible \
+    build-essential \
+    ca-certificates \
+    software-properties-common \
+    xz-utils \
+    unzip \
+    git \
+    wget \
+    software-properties-common \
+    zlib1g-dev  \
+    libzip-dev  \
+    sendmail \
+    sassc \
+    openssh-client \
+    nano
+RUN ln -s /usr/bin/sassc /usr/local/bin/sassc
 
-# Update and install dependencies
-RUN apt-get install apt-transport-https
+RUN add-apt-repository ppa:ondrej/php
+RUN apt-get update
 
-RUN apt-get -y install $PHPIZE_DEPS
+# Create the directory for PHP-FPM socket
+RUN mkdir -p /run/php && chown -R www-data:www-data /run/php
 
-RUN apt-get update -yqq && \
-    apt-get install -yqq \
-        bzip2 \
-        libbz2-dev \
-        git \
-        libcurl4-gnutls-dev \
-        libpcre3-dev \
-        wget \
-        mc \
-        libzip-dev \
-        zlib1g-dev \
-        libicu-dev \
-        libpng-dev \
-        libjpeg-dev \
-        libxml2-dev \
-        libmagickwand-dev \
-        vim \
-        htop \
-        g++ \
-        libxslt1-dev \
-        libmemcached-dev
+# Install PHP 7.4 and PHP-FPM with additional extensions
+RUN apt -y install php7.4-fpm \
+    php7.4-mbstring \
+    php7.4-zip  \
+    php7.4-xml \
+    php7.4-curl \
+    php7.4-gd \
+    php7.4-mysql \
+    php-pear \
+    php7.4-dev \
+    php7.4-cli \
+    php7.4-bcmath \
+    php7.4-intl \
+    php7.4-soap \
+    php7.4-xmlrpc \
+    php7.4-xsl \
+    php7.4-json \
+    php7.4-opcache \
+    php7.4-readline \
+    php7.4-pdo \
+    php7.4-pdo-mysql \
+    php7.4-mysqli \
+    php7.4-calendar \
+    php7.4-exif \
+    php7.4-gettext \
+    php7.4-shmop \
+    php7.4-sockets \
+    php7.4-sysvmsg \
+    php7.4-sysvsem \
+    php7.4-sysvshm
 
-RUN apt-get -y install \
-        libnss3 \
-        nss-plugin-pem \
-        ca-certificates
+# Install build dependencies
+RUN apt-get install -y build-essential
 
-RUN apt-get -y install locales \
-&& printf 'en_GB.UTF-8 UTF-8\n' >> /etc/locale.gen \
-    && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
-    && locale-gen
+# Update PEAR and reconfigure
+RUN pear config-set php_ini /etc/php/7.4/cli/php.ini \
+    && pear upgrade --force PEAR \
+    && pecl channel-update pecl.php.net
 
-RUN apt-get install -y libc-client-dev libkrb5-dev && rm -r /var/lib/apt/lists/*
-RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
-RUN docker-php-ext-configure gd --with-jpeg
+# Install and enable Redis extension
+RUN pecl install redis-5.3.7 \
+    && echo "extension=redis.so" > /etc/php/7.4/cli/conf.d/20-redis.ini \
+    && echo "extension=redis.so" > /etc/php/7.4/fpm/conf.d/20-redis.ini
 
-# Add PHP extensions
-RUN docker-php-ext-install gd pdo_mysql mysqli intl bcmath calendar exif gettext shmop soap sockets sysvmsg sysvsem sysvshm xmlrpc xsl zip opcache
-RUN pecl channel-update pecl.php.net && \
-    pecl install xdebug igbinary memcached msgpack && \
-    docker-php-ext-enable igbinary memcached msgpack
+# Configure PHP-FPM to listen on port 9000
+RUN sed -i 's/listen = .*/listen = 9000/' /etc/php/7.4/fpm/pool.d/www.conf
 
-#RUN pecl install xdebug-3.2.0 \
-#    && docker-php-ext-enable xdebug
+# Ensure session save path is writable
+RUN mkdir -p /var/lib/php/sessions && chown -R www-data:www-data /var/lib/php/sessions
 
-# install php-redis
-#ENV PHPREDIS_VERSION 3.1.6
-ENV PHPREDIS_VERSION 5.3.7
-
-RUN curl -L -o /tmp/redis.tar.gz https://github.com/phpredis/phpredis/archive/$PHPREDIS_VERSION.tar.gz  \
-    && mkdir /tmp/redis \
-    && tar -xf /tmp/redis.tar.gz -C /tmp/redis \
-    && rm /tmp/redis.tar.gz \
-    && ( \
-    cd /tmp/redis/phpredis-$PHPREDIS_VERSION \
-    && phpize \
-        && ./configure \
-    && make -j$(nproc) \
-        && make install \
-    ) \
-    && rm -r /tmp/redis \
-    && docker-php-ext-enable redis
-
-#install Imagemagick & PHP Imagick ext
-RUN apt-get install -y \
-        libmagickwand-dev --no-install-recommends \
-        && pecl install imagick && docker-php-ext-enable imagick
-
-# install git
-#RUN apt-get install git git-core -y \
-#    && apt-get clean \
-#    && rm -rf /var/lib/apt/lists/*
-
-#install xdebug
-#RUN pecl install xdebug && docker-php-ext-enable xdebug
-
-# remove not necessary files
 RUN rm -rf /var/lib/apt/lists/*
+RUN mkdir /app
+RUN chown -R www-data:www-data /app
 
-# Install Composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+RUN wget -O composer-setup.php https://getcomposer.org/installer
+RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+RUN mkdir -p /usr/local/nvm
+ENV NVM_DIR /usr/local/nvm
+ENV NODE_VERSION 15.6.0
 
-ENV TZ=Europe/Berlin
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
-    && printf '[PHP]\ndate.timezone = "Europe/Berlin"\n' > /usr/local/etc/php/conf.d/tzone.ini
+RUN curl --silent -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.2/install.sh | bash
 
+# install node and npm
+RUN source $NVM_DIR/nvm.sh \
+    && nvm install $NODE_VERSION \
+    && nvm alias default $NODE_VERSION \
+    && nvm use default
 
-RUN apt-get install -y \
-    && curl -sL https://deb.nodesource.com/setup_12.x | bash - \
-    && apt-get install -y nodejs \
-    && npm install -g bower
+# add node and npm to path so the commands are available
+ENV NODE_PATH $NVM_DIR/v$NODE_VERSION/lib/node_modules
+ENV PATH $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
 
-RUN apt install wget \
-    && export SASS_LIBSASS_PATH=/usr/local/libsass \
-    && cd /usr/local \
-    && wget -O libsass.zip "https://github.com/sass/libsass/archive/3.2.5.zip" \
-    && wget -O sassc.zip "https://github.com/sass/sassc/archive/3.2.5.zip" \
-    && unzip libsass.zip \
-    && unzip sassc.zip \
-    && mv "sassc-3.2.5" sassc \
-    && mv "libsass-3.2.5" libsass \
-    && cd "/usr/local/sassc" \
-    && make \
-    && ln -s /usr/local/sassc/bin/sassc /usr/local/bin/sassc \
-    && rm -fr /usr/local/*.zip
+# Create the /var/www directory and set permissions
+RUN mkdir -p /var/www && chown -R www-data:www-data /var/www
 
-WORKDIR /home/www/istruct/
+# Confirm installation
+RUN npm install --global bower@1.8.4
+RUN node -v
+RUN npm -v
+RUN bower -version
+RUN composer -V
 
-RUN usermod -u 1000 www-data
+WORKDIR /home/www/istruct/current/
 
-CMD ["php-fpm"]
-
+# Ensure PHP-FPM is started
+CMD ["php-fpm7.4", "-F"]
