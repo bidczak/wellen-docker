@@ -44,6 +44,7 @@ services:
             - "9000"
         extra_hosts:
             - "search.local:192.168.131.101"
+            - "wetesty.local:192.168.131.101"
         volumes:
             - ../wellen:/home/www/istruct/current/
             - ./php74/cli/php.ini:/etc/php/7.4/cli/php.ini
