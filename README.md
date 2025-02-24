@@ -11,7 +11,7 @@ Obecnie dostępne serwisy:
 
 Repozytorim wellen-docker musi znajdować sie w tym samym katalogu co pozostałe repozytoria serwisów. np:
 ```shell
-/root/dev-env/wellen-docker  
+/root/dev-env/wellen-docker
 /root/dev-env/wellen
 /root/dev-env/wellen-search
 ```
@@ -20,7 +20,9 @@ Instrukcja zakłada ze powyższe serwisy zostały juz wychekoutowane
 
 Po wychekoutowaniu repo wellen-docker nalezy pobrac zanonimizowany backup bazy danych mysql do katalogu bazy danych dockera i rozpakowac
 ```shell
-cd /root/dev-env/wellen-docker/mysql/dump/mysql 
+cd wellen-docker/mysql/
+mkdir -p dump/mysql
+cd dump/mysql 
 scp -i klucz root@136.243.40.231:/mnt/backups/anon/ready_anon_db/anon.tgz .
 tar zxvf anon.tgz  
 ```
