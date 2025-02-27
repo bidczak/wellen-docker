@@ -115,5 +115,7 @@ RUN composer -V
 
 WORKDIR /home/www/istruct/current/
 
+RUN usermod -u 1000 www-data
+
 # Ensure PHP-FPM is started
 CMD ["php-fpm7.4", "-F"]
