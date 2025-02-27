@@ -56,9 +56,31 @@ services:
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.174
-    wetesty_php8:
-        build: ./php8
+    wetesty_wellen_php8:
+        build: ./php8/wellen
         container_name: wetesty_php8
+        links:
+            - wetesty_redis_cache
+            - wetesty_redis_session
+        expose:
+            - "9000"
+        extra_hosts:
+            - "search.local:192.168.131.101"
+        volumes:
+            - ../wellen:/home/www/istruct/current/
+            - ./php8/wellen/cli/php.ini:/etc/php/8.1/cli/php.ini
+            - ./php8/wellen/fpm/pool.d/www.conf:/etc/php/8.1/fpm/pool.d/www.conf
+            - ./php8/wellen/fpm/php.ini:/etc/php/8.1/fpm/php.ini
+            - ./php8/wellen/fpm/php-fpm.conf:/etc/php/8.1/fpm/php-fpm.conf
+            - ./logs:/var/log/
+        environment:
+            COMPOSER_MEMORY_LIMIT: -1
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.181
+    wetesty_search:
+        build: ./php8/search
+        container_name: wetesty_search
         links:
             - wetesty_redis_cache
             - wetesty_redis_session
@@ -66,9 +88,9 @@ services:
             - "9000"
         volumes:
             - ../wellen-search:/home/www/wellen-search/current/
-            - ./php8/www.conf:/usr/local/etc/php-fpm.d/www.conf
-            - ./php8/php.ini:/usr/local/etc/php/php.ini
-            - ./php8/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+            - ./php8/search/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./php8/search/php.ini:/usr/local/etc/php/php.ini
+            - ./php8/search/xdebug.ini:/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
             - ./logs:/var/log/
         extra_hosts:
             # Ensure that host.docker.internal is correctly defined on Linux
