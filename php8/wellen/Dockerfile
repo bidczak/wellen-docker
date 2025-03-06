@@ -6,6 +6,7 @@ RUN apt-get update -yqq && apt-get install -my wget gnupg
 # Add www-data to sudoers
 RUN usermod -aG sudo www-data
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+RUN usermod -u 1000 www-data
 
 # Add APT repositories
 RUN bash -c 'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -' \
@@ -60,6 +61,16 @@ RUN pecl install xdebug \
 # Install PHP Redis extension
 RUN pecl install redis \
     && docker-php-ext-enable redis
+
+RUN apt-get -y install locales \
+&& printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && locale-gen \
+    && export LANG=en_US.UTF-8
+
+ENV TZ=Europe/Berlin
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
+    && printf '[PHP]\ndate.timezone = "Europe/Berlin"\n' > /usr/local/etc/php/conf.d/tzone.ini
 
 # Install Composer
 RUN wget -O composer-setup.php https://getcomposer.org/installer

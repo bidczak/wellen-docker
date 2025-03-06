@@ -116,7 +116,9 @@ server {
     
         location ~ ^/index\.php(/|$) {
 	    fastcgi_split_path_info ^(.+\.php)(/.+)$;
-        fastcgi_pass wetesty_php74:9000;
+        #fastcgi_pass wetesty_php74:9000;
+        #fastcgi_pass wetesty_php:9000;
+        fastcgi_pass wetesty_php8:9000;
         fastcgi_index  index.php;
         include fastcgi_params;
 

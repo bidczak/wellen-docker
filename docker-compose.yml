@@ -57,7 +57,7 @@ services:
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.174
-    wetesty_wellen_php8:
+    wetesty_php8:
         build: ./php8/wellen
         container_name: wetesty_php8
         links:
