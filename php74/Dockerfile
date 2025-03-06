@@ -107,10 +107,10 @@ ENV PATH $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
 RUN mkdir -p /var/www && chown -R www-data:www-data /var/www
 
 # Confirm installation
-RUN npm install --global bower@1.8.4
+#RUN npm install --global bower@1.8.4
 RUN node -v
 RUN npm -v
-RUN bower -version
+#RUN bower -version
 RUN composer -V
 
 WORKDIR /home/www/istruct/current/
