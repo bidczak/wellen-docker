@@ -1,7 +1,5 @@
 FROM ubuntu:22.04
 RUN rm /bin/sh && ln -s /bin/bash /bin/sh
-ENV TZ=Europe/Warsaw
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 RUN usermod -aG sudo www-data
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
@@ -85,6 +83,11 @@ RUN rm -rf /var/lib/apt/lists/*
 RUN mkdir /app
 RUN chown -R www-data:www-data /app
 
+RUN apt-get -y install locales \
+&& printf 'en_GB.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && locale-gen
+
 RUN wget -O composer-setup.php https://getcomposer.org/installer
 RUN php composer-setup.php --install-dir=/usr/local/bin --filename=composer
 RUN mkdir -p /usr/local/nvm
@@ -102,6 +105,10 @@ RUN source $NVM_DIR/nvm.sh \
 # add node and npm to path so the commands are available
 ENV NODE_PATH $NVM_DIR/v$NODE_VERSION/lib/node_modules
 ENV PATH $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
+
+ENV TZ=Europe/Berlin
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone \
+    && printf '[PHP]\ndate.timezone = "Europe/Berlin"\n' > /usr/local/etc/php/conf.d/tzone.ini
 
 # Create the /var/www directory and set permissions
 RUN mkdir -p /var/www && chown -R www-data:www-data /var/www
