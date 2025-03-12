@@ -102,22 +102,24 @@ RUN apt-get update; apt-get install curl gpg -y;
 RUN mkdir -p /etc/apt/keyrings; 
 RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
 RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
-RUN apt-get update && apt-get install -y nodejs
-RUN npm install -g bower
+#RUN apt-get update && apt-get install -y nodejs
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt-get install -y nodejs
+#RUN npm install -g bower
 
 RUN apt install wget \
-    && export SASS_LIBSASS_PATH=/usr/local/libsass \
-    && cd /usr/local \
-    && wget -O libsass.zip "https://github.com/sass/libsass/archive/3.2.5.zip" \
-    && wget -O sassc.zip "https://github.com/sass/sassc/archive/3.2.5.zip" \
-    && unzip libsass.zip \
-    && unzip sassc.zip \
-    && mv "sassc-3.2.5" sassc \
-    && mv "libsass-3.2.5" libsass \
-    && cd "/usr/local/sassc" \
-    && make \
-    && ln -s /usr/local/sassc/bin/sassc /usr/local/bin/sassc \
-    && rm -fr /usr/local/*.zip
+    #&& export SASS_LIBSASS_PATH=/usr/local/libsass \
+    #&& cd /usr/local \
+    #&& wget -O libsass.zip "https://github.com/sass/libsass/archive/3.2.5.zip" \
+    #&& wget -O sassc.zip "https://github.com/sass/sassc/archive/3.2.5.zip" \
+    #&& unzip libsass.zip \
+    #&& unzip sassc.zip \
+    #&& mv "sassc-3.2.5" sassc \
+    #&& mv "libsass-3.2.5" libsass \
+    #&& cd "/usr/local/sassc" \
+    #&& make \
+    #&& ln -s /usr/local/sassc/bin/sassc /usr/local/bin/sassc \
+    #&& rm -fr /usr/local/*.zip
 
 WORKDIR /home/www/istruct/
 
