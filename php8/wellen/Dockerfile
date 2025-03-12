@@ -62,6 +62,11 @@ RUN pecl install xdebug \
 RUN pecl install redis \
     && docker-php-ext-enable redis
 
+#install Imagemagick & PHP Imagick ext
+RUN apt-get install -y \
+        libmagickwand-dev --no-install-recommends \
+        && pecl install imagick && docker-php-ext-enable imagick
+
 RUN apt-get -y install locales \
 && printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \
     && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
