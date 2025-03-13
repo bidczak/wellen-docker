@@ -71,10 +71,14 @@ RUN docker-php-ext-configure intl && \
 
 # Instalacja Xdebug
 RUN pecl install xdebug && docker-php-ext-enable xdebug
-#install Imagemagick & PHP Imagick ext
-RUN apt-get install -y \
-        libmagickwand-dev --no-install-recommends \
-        && pecl install imagick && docker-php-ext-enable imagick
+
+# install Imagemagick & PHP Imagick ext
+RUN apt-get update && apt-get install -y libmagickwand-dev --no-install-recommends && rm -rf /var/lib/apt/lists/* \
+      && mkdir -p /usr/src/php/ext/imagick \
+      && chmod 777 /usr/src/php/ext/imagick \
+      && curl -fsSL https://github.com/Imagick/imagick/archive/refs/tags/3.7.0.tar.gz | tar xvz -C "/usr/src/php/ext/imagick" --strip 1 \
+      && docker-php-ext-install imagick \
+      && rm /etc/ImageMagick-6/policy.xml
 
 RUN apt-get -y install locales \
 && printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \
