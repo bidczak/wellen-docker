@@ -1,6 +1,11 @@
 FROM php:7.2.34-fpm
 
-RUN apt-get update -yqq && apt-get install -my wget gnupg
+RUN echo "deb http://archive.debian.org/debian buster main contrib non-free" > /etc/apt/sources.list && \
+    echo "deb http://archive.debian.org/debian-security buster/updates main contrib non-free" >> /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/10no--check-valid-until && \
+    apt-get update -yqq
+
+RUN apt-get install -y wget gnupg
 
 # Add APT repositories
 RUN bash -c 'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -' \
@@ -42,6 +47,8 @@ RUN apt-get -y install locales \
 && printf 'en_GB.UTF-8 UTF-8\n' >> /etc/locale.gen \
     && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
     && locale-gen
+ENV LANG=pl_PL.UTF-8
+ENV LC_NUMERIC=en_GB.UTF-8
 
 RUN apt-get install -y libc-client-dev libkrb5-dev && rm -r /var/lib/apt/lists/*
 RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
@@ -102,24 +109,22 @@ RUN apt-get update; apt-get install curl gpg -y;
 RUN mkdir -p /etc/apt/keyrings; 
 RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
 RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
-#RUN apt-get update && apt-get install -y nodejs
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt-get install -y nodejs
-#RUN npm install -g bower
+RUN apt-get update && apt-get install -y nodejs
+RUN npm install -g bower
 
 RUN apt install wget \
-    #&& export SASS_LIBSASS_PATH=/usr/local/libsass \
-    #&& cd /usr/local \
-    #&& wget -O libsass.zip "https://github.com/sass/libsass/archive/3.2.5.zip" \
-    #&& wget -O sassc.zip "https://github.com/sass/sassc/archive/3.2.5.zip" \
-    #&& unzip libsass.zip \
-    #&& unzip sassc.zip \
-    #&& mv "sassc-3.2.5" sassc \
-    #&& mv "libsass-3.2.5" libsass \
-    #&& cd "/usr/local/sassc" \
-    #&& make \
-    #&& ln -s /usr/local/sassc/bin/sassc /usr/local/bin/sassc \
-    #&& rm -fr /usr/local/*.zip
+    && export SASS_LIBSASS_PATH=/usr/local/libsass \
+    && cd /usr/local \
+    && wget -O libsass.zip "https://github.com/sass/libsass/archive/3.6.1.zip" \
+    && wget -O sassc.zip "https://github.com/sass/sassc/archive/3.6.1.zip" \
+    && unzip libsass.zip \
+    && unzip sassc.zip \
+    && mv "sassc-3.6.1" sassc \
+    && mv "libsass-3.6.1" libsass \
+    && cd "/usr/local/sassc" \
+    && make \
+    && ln -s /usr/local/sassc/bin/sassc /usr/local/bin/sassc \
+    && rm -fr /usr/local/*.zip
 
 WORKDIR /home/www/istruct/
 
