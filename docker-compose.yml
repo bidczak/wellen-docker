@@ -179,7 +179,7 @@ services:
                 ipv4_address: 192.168.131.115
 
     wetesty_n8n:
-        image: n8nio/n8n:latest
+        image: n8nio/n8n:next
         container_name: wetesty_n8n
         environment:
             - GENERIC_TIMEZONE=Europe/Amsterdam
@@ -189,11 +189,12 @@ services:
             - N8N_RUNNERS_ENABLED=true
             - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
             - N8N_GIT_NODE_DISABLE_BARE_REPOS=true
+            - N8N_HOST=wetesty.local
+            - N8N_PROTOCOL=http
         ports:
             - "5678:5678"
         volumes:
-            - ./n8n/n8n_data:/home/node/.n8n
-        restart: unless-stopped
+            - ./data/n8n:/home/node/.n8n
         networks:
             wetesty_net:
               ipv4_address: 192.168.131.116

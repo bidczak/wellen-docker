@@ -98,6 +98,13 @@ Teraz mamy juz wszystko gotowe
 ### Redis
 Do przeglądania kluczy w redisie możemy użyć aplikacji RedisInsight dla której w konfiguracji połączenia podajemy `127.0.0.1:6379` i `127.0.0.1:6380`
 
+### N8N
+Wywoływanie poleceń
+```shell
+docker exec -it wetesty_n8n n8n --help
+# docker exec -it wetesty_n8n n8n user-management:reset
+```
+
 ### hosty
 - https://wetesty.local - aplikacja
 - http://wetesty.local:1080 - mailcatcher
