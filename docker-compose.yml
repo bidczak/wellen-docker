@@ -178,6 +178,26 @@ services:
             wetesty_net:
                 ipv4_address: 192.168.131.115
 
+    wetesty_n8n:
+        image: n8nio/n8n:latest
+        container_name: wetesty_n8n
+        environment:
+            - GENERIC_TIMEZONE=Europe/Amsterdam
+            - NODE_ENV=development
+            - N8N_SECURE_COOKIE=false
+            - DB_SQLITE_POOL_SIZE=1
+            - N8N_RUNNERS_ENABLED=true
+            - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+            - N8N_GIT_NODE_DISABLE_BARE_REPOS=true
+        ports:
+            - "5678:5678"
+        volumes:
+            - ./n8n/n8n_data:/home/node/.n8n
+        restart: unless-stopped
+        networks:
+            wetesty_net:
+              ipv4_address: 192.168.131.116
+
 networks:
     wetesty_net:
         driver: bridge
