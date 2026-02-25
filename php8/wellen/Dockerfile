@@ -43,10 +43,6 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
     echo $TZ > /etc/timezone && \
     printf '[PHP]\ndate.timezone = "Europe/Berlin"\n' > /usr/local/etc/php/conf.d/tzone.ini
 
-# Dodanie repozytorium Yarn
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list
-
 # Modyfikacja użytkownika www-data
 RUN usermod -aG sudo www-data && \
     echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers && \
@@ -71,14 +67,9 @@ RUN docker-php-ext-configure intl && \
 
 # Instalacja Xdebug
 RUN pecl install xdebug && docker-php-ext-enable xdebug
-
-# install Imagemagick & PHP Imagick ext
-RUN apt-get update && apt-get install -y libmagickwand-dev --no-install-recommends && rm -rf /var/lib/apt/lists/* \
-      && mkdir -p /usr/src/php/ext/imagick \
-      && chmod 777 /usr/src/php/ext/imagick \
-      && curl -fsSL https://github.com/Imagick/imagick/archive/refs/tags/3.7.0.tar.gz | tar xvz -C "/usr/src/php/ext/imagick" --strip 1 \
-      && docker-php-ext-install imagick \
-      && rm /etc/ImageMagick-6/policy.xml
+#install Imagemagick & PHP Imagick ext
+RUN apt-get update -yqq && apt-get install -y libmagickwand-dev --no-install-recommends \
+        && pecl install imagick && docker-php-ext-enable imagick
 
 RUN apt-get -y install locales \
 && printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \

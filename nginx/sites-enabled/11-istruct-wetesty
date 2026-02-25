@@ -21,14 +21,18 @@ server {
 }
 
 server {
-    listen 443 ssl http2 default;
+    listen 443 ssl default;
+    listen 443 quic reuseport;
+    http2 on;
+    http3 on;
     client_max_body_size 1G;
     server_name wetesty.local;
     server_tokens off;
 
-    ssl on;
     ssl_certificate /etc/nginx/certs/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/nginx/certs/privkey.pem; # managed by Certbot
+
+    add_header Alt-Svc 'h3=":443"; ma=86400' always;
 
     access_log    /var/log/nginx/istruct.access.log istruct;
     error_log     /var/log/nginx/istruct.error.log;
@@ -117,8 +121,8 @@ server {
         location ~ ^/index\.php(/|$) {
 	    fastcgi_split_path_info ^(.+\.php)(/.+)$;
         #fastcgi_pass wetesty_php74:9000;
-        #fastcgi_pass wetesty_php:9000;
-        fastcgi_pass wetesty_php8:9000;
+        fastcgi_pass wetesty_php:9000;
+        #fastcgi_pass wetesty_php8:9000;
         fastcgi_index  index.php;
         include fastcgi_params;
 
