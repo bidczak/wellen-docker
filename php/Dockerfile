@@ -44,11 +44,15 @@ RUN apt-get -y install \
         ca-certificates
 
 RUN apt-get -y install locales \
-&& printf 'en_GB.UTF-8 UTF-8\n' >> /etc/locale.gen \
-    && printf 'pl_PL.UTF-8 UTF-8\n' >> /etc/locale.gen \
-    && locale-gen
-ENV LANG=pl_PL.UTF-8
-ENV LC_NUMERIC=en_GB.UTF-8
+&& printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && printf 'en_US.UTF-8 UTF-8\n' >> /etc/locale.gen \
+    && locale-gen en_US.UTF-8
+ENV LANG=en_US.UTF-8
+
+ENV LANGUAGE=en_US:en
+ENV LC_NUMERIC=en_US.UTF-8
+ENV LC_MONETARY=en_US.UTF-8
+ENV LC_ALL=en_US.UTF-8
 
 RUN apt-get install -y libc-client-dev libkrb5-dev && rm -r /var/lib/apt/lists/*
 RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
@@ -64,7 +68,6 @@ RUN pecl channel-update pecl.php.net && \
 #    && docker-php-ext-enable xdebug
 
 # install php-redis
-#ENV PHPREDIS_VERSION 3.1.6
 ENV PHPREDIS_VERSION 5.3.7
 
 RUN curl -L -o /tmp/redis.tar.gz https://github.com/phpredis/phpredis/archive/$PHPREDIS_VERSION.tar.gz  \

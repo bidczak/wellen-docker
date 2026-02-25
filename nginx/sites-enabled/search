@@ -1,12 +1,16 @@
 server {
-    listen 443 ssl http2 ;
+    listen 443 ssl;
+    listen 443 quic;
+    http2 on;
+    http3 on;
     client_max_body_size 1G;
     server_name search.local;
     server_tokens off;
 
-    ssl on;
     ssl_certificate /etc/nginx/certs/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/nginx/certs/privkey.pem; # managed by Certbot
+
+    add_header Alt-Svc 'h3=":443"; ma=86400' always;
 
     access_log    /var/log/nginx/search.access.log istruct;
     error_log     /var/log/nginx/search.error.log;

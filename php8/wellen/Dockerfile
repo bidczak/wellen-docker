@@ -43,10 +43,6 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
     echo $TZ > /etc/timezone && \
     printf '[PHP]\ndate.timezone = "Europe/Berlin"\n' > /usr/local/etc/php/conf.d/tzone.ini
 
-# Dodanie repozytorium Yarn
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
-    echo "deb https://dl.yarnpkg.com/debian/ stable main" > /etc/apt/sources.list.d/yarn.list
-
 # Modyfikacja użytkownika www-data
 RUN usermod -aG sudo www-data && \
     echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers && \
@@ -72,8 +68,7 @@ RUN docker-php-ext-configure intl && \
 # Instalacja Xdebug
 RUN pecl install xdebug && docker-php-ext-enable xdebug
 #install Imagemagick & PHP Imagick ext
-RUN apt-get install -y \
-        libmagickwand-dev --no-install-recommends \
+RUN apt-get update -yqq && apt-get install -y libmagickwand-dev --no-install-recommends \
         && pecl install imagick && docker-php-ext-enable imagick
 
 RUN apt-get -y install locales \
