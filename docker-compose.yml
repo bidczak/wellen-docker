@@ -26,8 +26,8 @@ services:
             - "search.local:192.168.131.101"
         volumes:
             - ../wellen:/home/www/istruct/current/
-            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf
-            - ./php/php.ini:/usr/local/etc/php/php.ini
+            - ./php/www.conf:/usr/local/etc/php-fpm.d/www.conf:ro
+            - ./php/php.ini:/usr/local/etc/php/php.ini:ro
             - ./logs:/var/log/
         environment:
             COMPOSER_MEMORY_LIMIT: -1
@@ -105,11 +105,12 @@ services:
                 ipv4_address: 192.168.131.108
 
     wetesty_nginx:
-        image: nginx:1.23
+        image: nginx:1.27
         container_name: wetesty_nginx
         ports:
             - "80:80"
-            - "443:443"
+            - "443:443/tcp"
+            - "443:443/udp"
         links:
             - wetesty_php
         volumes:
@@ -117,6 +118,7 @@ services:
             - ./logs:/var/log/nginx/
             - ../wellen:/home/www/istruct/current/
             - ../wellen-search:/home/www/wellen-search/current/
+            - ../storage/:/home/www/storage/
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.101
@@ -177,6 +179,29 @@ services:
         networks:
             wetesty_net:
                 ipv4_address: 192.168.131.115
+    wetesty_storage_node:
+        image: node:24
+        container_name: wetesty_storage_node
+        working_dir: /home/www/storage/api
+        environment:
+            - NODE_ENV=development
+            - SSL_CERT=/home/www/storage/certs/fullchain.pem
+            - SSL_KEY=/home/www/storage/certs/privkey.pem
+        volumes:
+            - /home/www/storage/api:/home/www/storage/api
+            - /tmp/storage:/home/www/storage/tmp
+            - /home/www/storage/public:/home/www/storage/public
+            - /home/www/wellen:/home/www/istruct:ro
+            - /home/www/storage/log:/home/www/storage/log
+            - /run/redis-tmp/:/tmp/docker:ro
+            - ./nginx/certs:/home/www/storage/certs:ro
+        command: ["bash", "/home/www/storage/api/start.sh"]
+        ports:
+            - "8030:8030"
+        restart: unless-stopped
+        networks:
+            wetesty_net:
+                ipv4_address: 192.168.131.130
 
     wetesty_n8n:
         image: n8nio/n8n:1.121.2
