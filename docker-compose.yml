@@ -204,7 +204,7 @@ services:
                 ipv4_address: 192.168.131.130
 
     wetesty_n8n:
-        image: n8nio/n8n:1.121.2
+        image: n8nio/n8n:1.123.23
         container_name: wetesty_n8n
         environment:
             - GENERIC_TIMEZONE=Europe/Amsterdam
